@@ -31,7 +31,7 @@ OUT = os.path.join(ROOT, "docs", "assets", "audio")
 os.makedirs(OUT, exist_ok=True)
 cfg = Config()
 
-DATA = os.environ.get("ASCULTO_DATA_DIR", cfg.data_dir)
+DATA = os.environ.get("ASCULTO_DATA_DIR", os.environ.get("CARDIASENSE_DATA_DIR", cfg.data_dir))
 
 PLAYBACK_SR = 22050
 

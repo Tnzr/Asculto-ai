@@ -31,9 +31,9 @@ from . import llm as llm_mod  # noqa: E402
 from . import playback  # noqa: E402
 from .config import DISCLAIMER  # noqa: E402
 
-MAX_UPLOAD_BYTES = int(os.environ.get("ASCULTO_MAX_UPLOAD_MB", "25")) * 1024 * 1024
-MAX_FILES_PER_REQUEST = int(os.environ.get("ASCULTO_MAX_FILES", "32"))
-MAX_REQUEST_BYTES = int(os.environ.get("ASCULTO_MAX_REQUEST_MB", "100")) * 1024 * 1024
+MAX_UPLOAD_BYTES = int(os.environ.get("ASCULTO_MAX_UPLOAD_MB", os.environ.get("CARDIASENSE_MAX_UPLOAD_MB", "25"))) * 1024 * 1024
+MAX_FILES_PER_REQUEST = int(os.environ.get("ASCULTO_MAX_FILES", os.environ.get("CARDIASENSE_MAX_FILES", "32")))
+MAX_REQUEST_BYTES = int(os.environ.get("ASCULTO_MAX_REQUEST_MB", os.environ.get("CARDIASENSE_MAX_REQUEST_MB", "100"))) * 1024 * 1024
 _CHUNK = 1 << 20
 
 
@@ -75,7 +75,7 @@ app = FastAPI(title="Asculto — Inference as a Service", version="0.1.0", lifes
 app.add_middleware(_RequestSizeLimit)
 app.mount("/static", StaticFiles(directory=os.path.join(WEBAPP, "static")), name="static")
 templates = Jinja2Templates(directory=os.path.join(WEBAPP, "templates"))
-COOKIE_SECURE = os.environ.get("ASCULTO_COOKIE_SECURE", "0") == "1"
+COOKIE_SECURE = os.environ.get("ASCULTO_COOKIE_SECURE", os.environ.get("CARDIASENSE_COOKIE_SECURE", "0")) == "1"
 MAX_NOTE = 500
 
 
@@ -168,7 +168,7 @@ def health() -> JSONResponse:
     reg = inference.get_registry()
     return JSONResponse({
         "status": "ok",
-        "backend": os.environ.get("ASCULTO_BACKEND", "torch"),
+        "backend": os.environ.get("ASCULTO_BACKEND", os.environ.get("CARDIASENSE_BACKEND", "torch")),
         "device": str(reg.device),
         "loaded_heads": reg.available(),
         "errors": reg.errors,

@@ -77,7 +77,7 @@ def _read_csv(data_dir: str, name: str) -> pd.DataFrame:
     path = os.path.join(data_dir, name)
     if not os.path.isfile(path):
         raise FileNotFoundError(
-            f"{path} not found; run ./setup.sh or set ASCULTO_DATA_DIR to the HLS-CMDS root")
+            f"{path} not found; run ./setup.sh or set ASCULTO_DATA_DIR (or legacy CARDIASENSE_DATA_DIR) to the HLS-CMDS root")
     df = pd.read_csv(path)
     df.columns = [c.strip() for c in df.columns]
     return df.apply(lambda s: s.str.strip() if pd.api.types.is_string_dtype(s) else s)

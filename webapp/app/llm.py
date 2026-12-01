@@ -132,10 +132,10 @@ def parse_llm_json(text: str) -> Optional[dict]:
 
 class LLMClient:
     def __init__(self) -> None:
-        self.base_url = os.environ.get("ASCULTO_LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-        self.model = os.environ.get("ASCULTO_LLM_MODEL", "gpt-4o-mini")
-        self.api_key = os.environ.get("ASCULTO_LLM_API_KEY", "")
-        self.timeout = float(os.environ.get("ASCULTO_LLM_TIMEOUT", "30"))
+        self.base_url = os.environ.get("ASCULTO_LLM_BASE_URL", os.environ.get("CARDIASENSE_LLM_BASE_URL", "https://api.openai.com/v1")).rstrip("/")
+        self.model = os.environ.get("ASCULTO_LLM_MODEL", os.environ.get("CARDIASENSE_LLM_MODEL", "gpt-4o-mini"))
+        self.api_key = os.environ.get("ASCULTO_LLM_API_KEY", os.environ.get("CARDIASENSE_LLM_API_KEY", ""))
+        self.timeout = float(os.environ.get("ASCULTO_LLM_TIMEOUT", os.environ.get("CARDIASENSE_LLM_TIMEOUT", "30")))
 
     @property
     def enabled(self) -> bool:

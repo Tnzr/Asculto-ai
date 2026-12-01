@@ -62,7 +62,7 @@ def si_sdr_loss(est: torch.Tensor, ref: torch.Tensor, eps: float = 1e-8) -> torc
 
 def default_checkpoint() -> str:
     from ..config import _REPO
-    return os.environ.get("ASCULTO_SEP_CKPT", os.path.join(_REPO, "ml", "runs", "sep", "separator.pt"))
+    return os.environ.get("ASCULTO_SEP_CKPT", os.environ.get("CARDIASENSE_SEP_CKPT", os.path.join(_REPO, "ml", "runs", "sep", "separator.pt")))
 
 
 @lru_cache(maxsize=2)

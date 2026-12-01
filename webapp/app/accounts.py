@@ -17,8 +17,16 @@ from datetime import datetime, timezone
 from typing import Dict, Iterator, List, Optional
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv(os.path.join(REPO, ".env"))
+except Exception:  # pragma: no cover - dotenv is optional
+    pass
+
 SESSION_COOKIE = "asculto_session"
-SESSION_TTL_S = int(os.environ.get("ASCULTO_SESSION_TTL_S", str(14 * 24 * 3600)))
+SESSION_TTL_S = int(os.environ.get("ASCULTO_SESSION_TTL_S", os.environ.get("CARDIASENSE_SESSION_TTL_S", str(14 * 24 * 3600))))
 MIN_PASSWORD = 8
 _SCRYPT = (2 ** 14, 8, 1)
 
@@ -49,7 +57,7 @@ CREATE INDEX IF NOT EXISTS exams_user_time ON exams(user_id, recorded_at);
 
 
 def db_path() -> str:
-    return os.environ.get("ASCULTO_DB", os.path.join(REPO, "var", "asculto.db"))
+    return os.environ.get("ASCULTO_DB", os.environ.get("CARDIASENSE_DB", os.path.join(REPO, "var", "asculto.db")))
 
 
 @contextmanager
