@@ -126,7 +126,7 @@ class Config:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="cardia-cli",
-        description="CardiaSense HLS-CMDS benchmark training campaign (Stage 1 AI PoC)",
+        description="Asculto HLS-CMDS benchmark training campaign (Stage 1 AI PoC)",
     )
     p.add_argument("--task", choices=TASKS, default="sound", help="classification task")
     p.add_argument("--stage", type=int, choices=STAGES, default=1, help="training stage 1..4")

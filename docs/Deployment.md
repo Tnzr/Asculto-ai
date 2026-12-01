@@ -50,7 +50,7 @@ always-on charge is the $5 Workers Paid base (plan §3).
 ## 2. Prerequisites
 
 - Accounts: Cloudflare (Workers Paid, Pages, R2, Queues), Neon (EU region),
-  Modal, Stripe, GitHub. Reserve `vitalsense` fallbacks are moot — brand is
+  Modal, Stripe, GitHub. Reserve `asculto` fallbacks are moot — brand is
   **Asculto**; complete its own trademark clearance before domain/TM spend.
 - Local: Docker, Terraform >= 1.6, `wrangler` (v3+), `modal` CLI, Node 20, `uv`.
 - Secrets live in Workers/GitHub/Terraform remote state only. Never commit keys

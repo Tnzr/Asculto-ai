@@ -13,7 +13,7 @@ import wandb
 
 from cardia.config import Config
 
-PROJECT = "cardiasense-hls-cmds"
+PROJECT = "asculto-hls-cmds"
 
 
 def resolve_mode(cfg: Config) -> str:

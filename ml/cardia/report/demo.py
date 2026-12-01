@@ -6,8 +6,8 @@ predictions CSVs) from the binary and multiclass runs, recomputes input/
 processing figures and confusion matrices, optionally pulls training curves
 from WandB, and writes:
 
-  <demo-dir>/cardiasense_demo.pdf
-  <demo-dir>/cardiasense_demo.pptx
+  <demo-dir>/asculto_demo.pdf
+  <demo-dir>/asculto_demo.pptx
   <demo-dir>/figures/*.png
   <demo-dir>/audio/*.wav
 
@@ -37,7 +37,7 @@ from cardia.data.hls_cmds import build_task_manifest, class_names
 from cardia.data.transforms import Augment, MelSpec, load_wav, peak_normalize
 from cardia.wandb_utils import viz
 
-PROJECT = "cardiasense-hls-cmds"
+PROJECT = "asculto-hls-cmds"
 
 
 # ---------------------------------------------------------------- data utils
@@ -210,8 +210,8 @@ def build_slides(binary_out: str, mc_out: str, data_dir: str, demo_dir: str,
     dist["share"] = dist["count"] / dist["count"].sum()
 
     slides = [{
-        "title": "CardiaSense — HLS-CMDS Benchmark",
-        "fig": title_fig("CardiaSense AI PoC", "HLS-CMDS auscultation benchmark · 3 tasks × 4 model stages · WandB-tracked"),
+        "title": "Asculto — HLS-CMDS Benchmark",
+        "fig": title_fig("Asculto AI PoC", "HLS-CMDS auscultation benchmark · 3 tasks × 4 model stages · WandB-tracked"),
     }]
     slides.append({"title": "Dataset overview", "fig": table_fig(dist, "HLS-CMDS dataset — sound-task class split (535 clips)")})
 
@@ -328,7 +328,7 @@ def build_slides(binary_out: str, mc_out: str, data_dir: str, demo_dir: str,
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(description="Generate the CardiaSense demo PDF + PPTX")
+    p = argparse.ArgumentParser(description="Generate the Asculto demo PDF + PPTX")
     p.add_argument("--binary-out", default="runs", help="binary campaign out dir (metrics.json, checkpoints/)")
     p.add_argument("--mc-out", default=DEFAULT_MC_OUT, help="multiclass campaign out dir")
     p.add_argument("--data-dir", default=Config().data_dir, help="HLS-CMDS dataset root")
@@ -350,7 +350,7 @@ def main(argv=None) -> int:
     import matplotlib.pyplot as plt
     from matplotlib.backends.backend_pdf import PdfPages
 
-    pdf_path = os.path.join(args.demo_dir, "cardiasense_demo.pdf")
+    pdf_path = os.path.join(args.demo_dir, "asculto_demo.pdf")
     with PdfPages(pdf_path) as pdf:
         for i, s in enumerate(slides):
             fig = s["fig"]
@@ -363,7 +363,7 @@ def main(argv=None) -> int:
     print(f"[demo] PDF -> {pdf_path}")
 
     # PPTX
-    pptx_path = os.path.join(args.demo_dir, "cardiasense_demo.pptx")
+    pptx_path = os.path.join(args.demo_dir, "asculto_demo.pptx")
     render_pptx(slides, os.path.join(args.demo_dir, "audio"), pptx_path)
     print(f"[demo] PPTX -> {pptx_path}")
     print(f"[demo] figures -> {args.demo_dir}/figures, audio -> {args.demo_dir}/audio ({len(audio_rel)} clips)")

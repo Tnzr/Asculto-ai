@@ -99,10 +99,10 @@ system players); raw versions are in `docs/assets/audio/` too.
 
 | clip | playback |
 |---|---|
-| **Heart — normal** | <audio controls preload="none" src="https://raw.githubusercontent.com/Tnzr/VitalSense-ai/main/docs/assets/audio/heart_normal_filtered.wav"></audio> |
-| **Heart — abnormal** (atrial fibrillation) | <audio controls preload="none" src="https://raw.githubusercontent.com/Tnzr/VitalSense-ai/main/docs/assets/audio/heart_abnormal_filtered.wav"></audio> |
-| **Lung — normal** | <audio controls preload="none" src="https://raw.githubusercontent.com/Tnzr/VitalSense-ai/main/docs/assets/audio/lung_normal_filtered.wav"></audio> |
-| **Lung — wheeze** | <audio controls preload="none" src="https://raw.githubusercontent.com/Tnzr/VitalSense-ai/main/docs/assets/audio/lung_wheeze_filtered.wav"></audio> |
+| **Heart — normal** | <audio controls preload="none" src="https://raw.githubusercontent.com/Tnzr/Asculto-ai/main/docs/assets/audio/heart_normal_filtered.wav"></audio> |
+| **Heart — abnormal** (atrial fibrillation) | <audio controls preload="none" src="https://raw.githubusercontent.com/Tnzr/Asculto-ai/main/docs/assets/audio/heart_abnormal_filtered.wav"></audio> |
+| **Lung — normal** | <audio controls preload="none" src="https://raw.githubusercontent.com/Tnzr/Asculto-ai/main/docs/assets/audio/lung_normal_filtered.wav"></audio> |
+| **Lung — wheeze** | <audio controls preload="none" src="https://raw.githubusercontent.com/Tnzr/Asculto-ai/main/docs/assets/audio/lung_wheeze_filtered.wav"></audio> |
 
 ---
 
@@ -252,8 +252,8 @@ Ollama) with `ASCULTO_LLM_*` env vars. See
 ## Quick start
 
 ```bash
-git clone git@github.com:Tnzr/VitalSense-ai.git
-cd VitalSense-ai
+git clone git@github.com:Tnzr/Asculto-ai.git
+cd Asculto-ai
 ./setup.sh          # venv + deps + downloads HLS-CMDS (37.8 MB) from Zenodo if absent
 ```
 
@@ -314,7 +314,7 @@ End-to-end notebooks (Jupyter, kernel `asculto`) covering the entire process:
 | [`notebooks/05_llm_integration.ipynb`](notebooks/05_llm_integration.ipynb) | personalized AI narrative, recommendations, optional live LLM |
 
 ```bash
-.venv/bin/python -m ipykernel install --user --name cardiasense   # one-time (setup.sh does this)
+.venv/bin/python -m ipykernel install --user --name asculto   # one-time (setup.sh does this)
 .venv/bin/python -m jupyter notebook notebooks/                   # or: jupyter lab
 ```
 
