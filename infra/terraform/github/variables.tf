@@ -10,7 +10,7 @@ variable "github_owner" {
 
 variable "repo_name" {
   type    = string
-  default = "cardiasense-ai"
+  default = "asculto-ai"
 }
 
 variable "cloudflare_api_token" {

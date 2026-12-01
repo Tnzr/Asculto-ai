@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the CardiaSense EDUCATIONAL Jupyter notebooks (technical walkthrough).
+"""Build the Asculto EDUCATIONAL Jupyter notebooks (technical walkthrough).
 
 Each notebook mixes rich markdown explanations (objectives, technique, how to
 read the outputs) with executable code cells. The executed notebooks double as
@@ -26,18 +26,18 @@ sys.path.insert(0, str(ROOT / "ml"))
 sys.path.insert(0, str(ROOT))
 
 from cardia.config import DEFAULT_DATA_DIR   # loads .env if present
-DATA = os.environ.get("CARDIASENSE_DATA_DIR") or DEFAULT_DATA_DIR
+DATA = os.environ.get("ASCULTO_DATA_DIR") or DEFAULT_DATA_DIR
 print("Dataset root:", DATA)
 '''
 
-HEAD = """# CardiaSense — {title}
+HEAD = """# Asculto — {title}
 
 **Educational technical walkthrough · notebook {n} of 5**
 
 **Objectives:** {objective}
 
 **You will need:** the `cardiasense` venv (run `./setup.sh`), the dataset at
-`$CARDIASENSE_DATA_DIR` (downloaded by `setup.sh`), and a trained head for the
+`$ASCULTO_DATA_DIR` (downloaded by `setup.sh`), and a trained head for the
 notebooks that use checkpoints (or run the smoke train in notebook 03 first).
 
 > Educational / research prototype — **not a medical device**.
@@ -49,8 +49,8 @@ notebooks that use checkpoints (or run the smoke train in notebook 03 first).
 
 def notebook(title: str, objective: str, n: int, cells: list) -> nbf.NotebookNode:
     nb = nbf.v4.new_notebook()
-    nb.metadata["kernelspec"] = {"display_name": "Python 3 (cardiasense)", "language": "python",
-                                 "name": "cardiasense"}
+    nb.metadata["kernelspec"] = {"display_name": "Python 3 (asculto)", "language": "python",
+                                 "name": "asculto"}
     nb.cells = [nbf.v4.new_markdown_cell(HEAD.format(title=title, objective=objective, n=n))]
     for cell_type, src in cells:
         nb.cells.append(nbf.v4.new_markdown_cell(src) if cell_type == "md" else nbf.v4.new_code_cell(src))
@@ -283,7 +283,7 @@ held-out test metrics with a confusion matrix, ECE and latency.
         ("code", """
 import subprocess
 rc = subprocess.run([sys.executable, "-m", "cardia.cli", "--task", "heart", "--stage", "2",
-                     "--model", "resnet18", "--fold", "0", "--smoke", "--out-dir", "/tmp/cardiasense_nb_runs"],
+                     "--model", "resnet18", "--fold", "0", "--smoke", "--out-dir", "/tmp/asculto_nb_runs"],
                     cwd=str(ROOT / "ml"))
 print("CLI exit code:", rc.returncode)
 """),
@@ -381,7 +381,7 @@ regenerates the screenshots and `scripts/make_audio_assets.py` the clips.
         ("code", """
 print("Audio assets:   docs/assets/audio/*.wav   (played inline in the README)")
 print("Screenshots:    docs/walkthrough/*.png    (instructional walkthrough)")
-print("Report:         ml/report/cardiasense_report.pdf (regenerate via cardia.report.report)")
+print("Report:         ml/report/asculto_report.pdf (regenerate via cardia.report.report)")
 """),
     ]
     paths.append(_write(out_dir, "04_report_embeddings_webapp",
@@ -396,7 +396,7 @@ The heads output probabilities — a patient wants *words*. The LLM integration
 (`webapp/app/llm.py`) has two interchangeable providers that return the **same
 JSON shape**:
 
-- `LLMClient` — calls an OpenAI-compatible endpoint (`CARDIASENSE_LLM_*`), asked
+- `LLMClient` — calls an OpenAI-compatible endpoint (`ASCULTO_LLM_*`), asked
   for strict JSON, grounded in the findings + patient context.
 - `LLMSynthesizer` — an **offline rule-based fallback** built from a per-class
   knowledge base (medical / diet / environment outlines + context hints), so the
@@ -434,12 +434,12 @@ follow-ups inherit the auscultation context. With a key set, the live model
 handles the dialogue; without one, the synthesizer keeps the flow working.
 """),
         ("code", """
-if os.environ.get("CARDIASENSE_LLM_API_KEY"):
+if os.environ.get("ASCULTO_LLM_API_KEY"):
     narr = llm_mod.generate_narrative(findings, "asthma",
                                       [{"role": "user", "content": "should I worry about the wheeze?"}])
     print("provider:", narr["provider"], "|", narr.get("summary", "")[:160])
 else:
-    print("No CARDIASENSE_LLM_API_KEY — using the offline synthesizer (shown above). "
+    print("No ASCULTO_LLM_API_KEY — using the offline synthesizer (shown above). "
           "Set it (or a local Ollama base URL) to exercise the live LLM path.")
 """),
         ("md", """

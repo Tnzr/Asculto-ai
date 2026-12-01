@@ -1,4 +1,4 @@
-"""CardiaSense CLI: manifest -> splits -> stage dispatch with WandB logging.
+"""Asculto CLI: manifest -> splits -> stage dispatch with WandB logging.
 
 Examples:
   python -m cardia.cli --task sound --stage 1 --all-folds

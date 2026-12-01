@@ -122,7 +122,7 @@
   const q = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const btnJ = document.getElementById("dl-json"), btnC = document.getElementById("dl-csv");
   if (btnJ) btnJ.addEventListener("click", () =>
-    download(base + ".vitalsense.json", JSON.stringify(exportable(), null, 2), "application/json"));
+    download(base + ".asculto.json", JSON.stringify(exportable(), null, 2), "application/json"));
   if (btnC) btnC.addEventListener("click", () => {
     const rows = [["section", "metric", "value", "unit", "note"]];
     (data.heads || []).forEach((h) => h.classes.forEach((c, i) => rows.push(
@@ -130,6 +130,6 @@
         h.probs_std ? "fold std " + h.probs_std[i].toFixed(4) : ""])));
     ((data.quant && data.quant.sections) || []).forEach((s) => s.rows.forEach((r) =>
       rows.push([s.title, r.metric, r.value, r.unit, r.note])));
-    download(base + ".vitalsense.csv", rows.map((r) => r.map(q).join(",")).join("\n"), "text/csv");
+    download(base + ".asculto.csv", rows.map((r) => r.map(q).join(",")).join("\n"), "text/csv");
   });
 })();

@@ -1,4 +1,4 @@
-"""Comprehensive CardiaSense HLS-CMDS benchmark report generator.
+"""Comprehensive Asculto HLS-CMDS benchmark report generator.
 
 Produces a narrative PDF + PowerPoint deck: each figure is accompanied by
 contextual explanation (what it shows, how to read it, what it means), plus
@@ -32,7 +32,7 @@ from cardia.data.hls_cmds import build_task_manifest, class_names
 from cardia.report import demo, infer
 from cardia.wandb_utils import viz
 
-PROJECT = "cardiasense-hls-cmds"
+PROJECT = "asculto-hls-cmds"
 FIGURE_WARNINGS = {}
 
 
@@ -97,7 +97,7 @@ def build_pages(binary_out: str, mc_out: str, data_dir: str, out_dir: str) -> Li
 
     # ---- 1. title
     pages.append({
-        "title": "CardiaSense AI — HLS-CMDS Auscultation Benchmark",
+        "title": "Asculto — HLS-CMDS Auscultation Benchmark",
         "paras": [
             "Stage 1 AI Proof-of-Concept · comprehensive results report",
             f"Generated {datetime.datetime.now():%Y-%m-%d %H:%M}",
@@ -526,7 +526,7 @@ def render_pdf(pages: List[dict], path: str) -> None:
         for pg in pages:
             fig = plt.figure(figsize=(11, 8.5))
             fig.text(0.5, 0.955, pg["title"], ha="center", va="top", fontsize=17, weight="bold")
-            fig.text(0.5, 0.915, "CardiaSense AI · HLS-CMDS benchmark", ha="center", va="top",
+            fig.text(0.5, 0.915, "Asculto · HLS-CMDS benchmark", ha="center", va="top",
                      fontsize=8, color="#888888")
             img = pg.get("image")
             if img and os.path.isfile(img):
@@ -592,7 +592,7 @@ def render_pptx(pages: List[dict], audio_dir: str, path: str) -> None:
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(description="Generate the comprehensive CardiaSense report (PDF + PPTX)")
+    p = argparse.ArgumentParser(description="Generate the comprehensive Asculto report (PDF + PPTX)")
     p.add_argument("--binary-out", default="runs")
     p.add_argument("--mc-out", default=DEFAULT_MC_OUT)
     p.add_argument("--data-dir", default=Config().data_dir)
@@ -604,10 +604,10 @@ def main(argv=None) -> int:
     for i, pg in enumerate(pages):
         print(f"[report] page {i}: {pg['title']}")
 
-    pdf_path = os.path.join(args.out_dir, "cardiasense_report.pdf")
+    pdf_path = os.path.join(args.out_dir, "asculto_report.pdf")
     render_pdf(pages, pdf_path)
     print(f"[report] PDF -> {pdf_path}")
-    pptx_path = os.path.join(args.out_dir, "cardiasense_report.pptx")
+    pptx_path = os.path.join(args.out_dir, "asculto_report.pptx")
     render_pptx(pages, os.path.join(args.out_dir, "audio"), pptx_path)
     print(f"[report] PPTX -> {pptx_path}")
     print(f"[report] {len(pages)} pages; figures -> {args.out_dir}/figures; audio -> {args.out_dir}/audio")
