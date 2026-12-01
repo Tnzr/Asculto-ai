@@ -17,6 +17,14 @@ from datetime import datetime, timezone
 from typing import Dict, Iterator, List, Optional
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv(os.path.join(REPO, ".env"))
+except Exception:  # pragma: no cover - dotenv is optional
+    pass
+
 SESSION_COOKIE = "asculto_session"
 SESSION_TTL_S = int(os.environ.get("ASCULTO_SESSION_TTL_S", os.environ.get("CARDIASENSE_SESSION_TTL_S", str(14 * 24 * 3600))))
 MIN_PASSWORD = 8
