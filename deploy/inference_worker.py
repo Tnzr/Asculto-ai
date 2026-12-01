@@ -121,7 +121,7 @@ if FastAPI is not None:
         reg = get_registry()
         return JSONResponse({
             "status": "ok",
-            "backend": os.environ.get("ASCULTO_BACKEND", "torch"),
+            "backend": os.environ.get("ASCULTO_BACKEND", os.environ.get("CARDIASENSE_BACKEND", "torch")),
             "loaded_heads": reg.available(),
             "errors": reg.errors,
         })

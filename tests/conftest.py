@@ -8,7 +8,7 @@ for p in (REPO, os.path.join(REPO, "ml")):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-DATA_DIR = os.environ.get("ASCULTO_DATA_DIR", os.path.join(REPO, "data", "HLS-CMDS"))
+DATA_DIR = os.environ.get("ASCULTO_DATA_DIR", os.environ.get("CARDIASENSE_DATA_DIR", os.path.join(REPO, "data", "HLS-CMDS")))
 
 
 @pytest.fixture(scope="session")

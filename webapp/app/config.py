@@ -15,11 +15,11 @@ try:
 except Exception:  # pragma: no cover - dotenv is optional
     pass
 
-DATA_DIR = os.environ.get("ASCULTO_DATA_DIR", os.path.join(REPO, "data", "HLS-CMDS"))
-BINARY_OUT = os.environ.get("ASCULTO_BINARY_OUT", os.path.join(ML, "runs"))
-MC_OUT = os.environ.get("ASCULTO_MC_OUT", os.path.join(REPO, "ml", "runs", "mc"))
-DEVICE = os.environ.get("ASCULTO_DEVICE", "cpu")  # PoC default CPU; set "cuda" for GPU
-SEED = int(os.environ.get("ASCULTO_SEED", "0"))
+DATA_DIR = os.environ.get("ASCULTO_DATA_DIR", os.environ.get("CARDIASENSE_DATA_DIR", os.path.join(REPO, "data", "HLS-CMDS")))
+BINARY_OUT = os.environ.get("ASCULTO_BINARY_OUT", os.environ.get("CARDIASENSE_BINARY_OUT", os.path.join(ML, "runs")))
+MC_OUT = os.environ.get("ASCULTO_MC_OUT", os.environ.get("CARDIASENSE_MC_OUT", os.path.join(REPO, "ml", "runs", "mc")))
+DEVICE = os.environ.get("ASCULTO_DEVICE", os.environ.get("CARDIASENSE_DEVICE", "cpu"))  # PoC default CPU; set "cuda" for GPU
+SEED = int(os.environ.get("ASCULTO_SEED", os.environ.get("CARDIASENSE_SEED", "0")))
 
 
 @dataclass

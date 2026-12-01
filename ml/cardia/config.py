@@ -14,10 +14,10 @@ try:
 except Exception:  # pragma: no cover - dotenv is optional
     pass
 
-DEFAULT_DATA_DIR = os.environ.get("ASCULTO_DATA_DIR", os.path.join(_REPO, "data", "HLS-CMDS"))
+DEFAULT_DATA_DIR = os.environ.get("ASCULTO_DATA_DIR", os.environ.get("CARDIASENSE_DATA_DIR", os.path.join(_REPO, "data", "HLS-CMDS")))
 # Multiclass (10/6-class) campaign output. Kept apart from the binary runs because
 # metrics.json / benchmark.json are keyed without the class scheme.
-DEFAULT_MC_OUT = os.environ.get("ASCULTO_MC_OUT", os.path.join(_REPO, "ml", "runs", "mc"))
+DEFAULT_MC_OUT = os.environ.get("ASCULTO_MC_OUT", os.environ.get("CARDIASENSE_MC_OUT", os.path.join(_REPO, "ml", "runs", "mc")))
 
 TASKS = ("sound", "heart", "lung")
 STAGES = (1, 2, 3, 4)

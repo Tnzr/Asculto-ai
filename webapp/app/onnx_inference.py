@@ -30,7 +30,7 @@ from cardia.data.transforms import MelSpec, band_pass, peak_normalize, _fixed_le
 
 
 def _onnx_dir() -> str:
-    return os.environ.get("ASCULTO_ONNX_DIR", os.path.join(ML, "runs", "onnx_serve"))
+    return os.environ.get("ASCULTO_ONNX_DIR", os.environ.get("CARDIASENSE_ONNX_DIR", os.path.join(ML, "runs", "onnx_serve")))
 
 
 def load_manifest(onnx_dir: Optional[str] = None) -> Dict:
@@ -54,7 +54,7 @@ class OnnxHead:
         self.mel = MelSpec(self.cfg.sample_rate, self.cfg.n_mels, self.cfg.n_fft, self.cfg.hop_length)
         path = os.path.join(onnx_dir, entry["served"]["file"])
         so = ort.SessionOptions()
-        so.intra_op_num_threads = int(threads or os.environ.get("ASCULTO_ONNX_THREADS", "0")) or 0
+        so.intra_op_num_threads = int(threads or os.environ.get("ASCULTO_ONNX_THREADS", os.environ.get("CARDIASENSE_ONNX_THREADS", "0"))) or 0
         self.sess = ort.InferenceSession(path, sess_options=so, providers=["CPUExecutionProvider"])
         self.input_name = self.sess.get_inputs()[0].name
         self.classes = list(entry.get("classes") or head.classes)

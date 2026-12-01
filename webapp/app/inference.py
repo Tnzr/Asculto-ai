@@ -199,7 +199,7 @@ REGISTRY: Optional[Registry] = None
 def get_registry() -> Registry:
     global REGISTRY
     if REGISTRY is None:
-        backend = os.environ.get("ASCULTO_BACKEND", "torch").lower()
+        backend = os.environ.get("ASCULTO_BACKEND", os.environ.get("CARDIASENSE_BACKEND", "torch")).lower()
         if backend == "onnx":
             from .onnx_inference import OnnxRegistry
 

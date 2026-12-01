@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / "ml"))
 sys.path.insert(0, str(ROOT))
 
 from cardia.config import DEFAULT_DATA_DIR   # loads .env if present
-DATA = os.environ.get("ASCULTO_DATA_DIR") or DEFAULT_DATA_DIR
+DATA = os.environ.get("ASCULTO_DATA_DIR", os.environ.get("CARDIASENSE_DATA_DIR")) or DEFAULT_DATA_DIR
 print("Dataset root:", DATA)
 '''
 
@@ -37,7 +37,7 @@ HEAD = """# Asculto — {title}
 **Objectives:** {objective}
 
 **You will need:** the `cardiasense` venv (run `./setup.sh`), the dataset at
-`$ASCULTO_DATA_DIR` (downloaded by `setup.sh`), and a trained head for the
+`$ASCULTO_DATA_DIR` (legacy `$CARDIASENSE_DATA_DIR` still accepted) (downloaded by `setup.sh`), and a trained head for the
 notebooks that use checkpoints (or run the smoke train in notebook 03 first).
 
 > Educational / research prototype — **not a medical device**.
@@ -434,7 +434,7 @@ follow-ups inherit the auscultation context. With a key set, the live model
 handles the dialogue; without one, the synthesizer keeps the flow working.
 """),
         ("code", """
-if os.environ.get("ASCULTO_LLM_API_KEY"):
+if os.environ.get("ASCULTO_LLM_API_KEY", os.environ.get("CARDIASENSE_LLM_API_KEY")):
     narr = llm_mod.generate_narrative(findings, "asthma",
                                       [{"role": "user", "content": "should I worry about the wheeze?"}])
     print("provider:", narr["provider"], "|", narr.get("summary", "")[:160])
