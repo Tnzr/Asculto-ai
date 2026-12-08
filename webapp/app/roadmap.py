@@ -375,13 +375,20 @@ def validate_details(details) -> Dict:
     return details
 
 
-def editors() -> List[str]:
-    raw = os.environ.get("ASCULTO_ROADMAP_EDITORS", "")
-    return [accounts.normalize_email(e) for e in raw.split(",") if e.strip()]
+def editor_ids() -> List[int]:
+    """Account ids allowed to post activity. Ids, not emails: registration does
+    not verify email ownership, so an email allowlist could be claimed by anyone
+    who registers the address first."""
+    out = []
+    for part in os.environ.get("ASCULTO_ROADMAP_EDITOR_IDS", "").split(","):
+        part = part.strip()
+        if part.isdigit():
+            out.append(int(part))
+    return out
 
 
 def can_edit(user: Optional[Dict]) -> bool:
-    return bool(user) and user["email"] in editors()
+    return bool(user) and int(user["id"]) in editor_ids()
 
 
 def append_activity(actor: str, type_: str, text: str, node: str = "", details=None,

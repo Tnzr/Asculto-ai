@@ -4,7 +4,7 @@ import pytest
 import yaml
 from fastapi.testclient import TestClient
 
-from webapp.app import main, roadmap
+from webapp.app import accounts, main, roadmap
 
 EDITOR = "editor@example.com"
 
@@ -13,8 +13,11 @@ EDITOR = "editor@example.com"
 def client(tmp_path_factory):
     mp = pytest.MonkeyPatch()
     mp.setenv("ASCULTO_DB", str(tmp_path_factory.mktemp("db") / "roadmap.db"))
-    mp.setenv("ASCULTO_ROADMAP_EDITORS", EDITOR)
     with TestClient(main.app) as c:
+        _signin(c, EDITOR)
+        uid = accounts.user_for_token(c.cookies.get(accounts.SESSION_COOKIE))["id"]
+        mp.setenv("ASCULTO_ROADMAP_EDITOR_IDS", str(uid))
+        c.cookies.clear()
         yield c
     mp.undo()
 
@@ -22,6 +25,8 @@ def client(tmp_path_factory):
 def _signin(client, email):
     client.cookies.clear()
     r = client.post("/register", data={"email": email, "password": "correct horse"}, follow_redirects=False)
+    if r.status_code != 303:
+        r = client.post("/login", data={"email": email, "password": "correct horse"}, follow_redirects=False)
     assert r.status_code == 303
 
 
@@ -123,6 +128,9 @@ def test_page_and_read_endpoints(client):
 def test_activity_permissions_and_append_only(client):
     _signin(client, "viewer@example.com")
     assert client.get("/api/roadmap/activity").status_code == 200
+    assert client.post("/api/roadmap/activity", json={"type": "note", "text": "hi"}).status_code == 403
+    # an email-lookalike account is not an editor: access is by account id
+    _signin(client, "Editor@Example.com.evil")
     assert client.post("/api/roadmap/activity", json={"type": "note", "text": "hi"}).status_code == 403
 
     _signin(client, EDITOR)

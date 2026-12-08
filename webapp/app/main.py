@@ -653,7 +653,7 @@ async def api_roadmap_activity_post(request: Request) -> JSONResponse:
     if user is None:
         raise HTTPException(401, "Sign in required.")
     if not roadmap.can_edit(user):
-        raise HTTPException(403, "Your account is not a roadmap editor (ASCULTO_ROADMAP_EDITORS).")
+        raise HTTPException(403, "Your account is not a roadmap editor (ASCULTO_ROADMAP_EDITOR_IDS).")
     try:
         body = await request.json()
     except ValueError:
