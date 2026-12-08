@@ -6,6 +6,7 @@ docs/ROADMAP.md and ClickUp stage tasks are projections of it.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
@@ -381,20 +382,20 @@ def validate_details(details) -> Dict:
     return details
 
 
-def editor_ids() -> List[int]:
-    """Account ids allowed to post activity. Ids, not emails: registration does
-    not verify email ownership, so an email allowlist could be claimed by anyone
-    who registers the address first."""
-    out = []
-    for part in os.environ.get("ASCULTO_ROADMAP_EDITOR_IDS", "").split(","):
-        part = part.strip()
-        if part.isdigit():
-            out.append(int(part))
-    return out
+def editor_key(user: Dict) -> str:
+    """Fingerprint of one specific account (id + email + creation time).
+    Not an email allowlist, because registration does not verify ownership, and
+    not a bare id, because SQLite can reuse the id of a deleted account."""
+    raw = f"{user['id']}|{user['email']}|{user['created_at']}"
+    return hashlib.sha256(raw.encode()).hexdigest()[:20]
+
+
+def editor_keys() -> List[str]:
+    return [k.strip().lower() for k in os.environ.get("ASCULTO_ROADMAP_EDITORS", "").split(",") if k.strip()]
 
 
 def can_edit(user: Optional[Dict]) -> bool:
-    return bool(user) and int(user["id"]) in editor_ids()
+    return bool(user) and editor_key(user) in editor_keys()
 
 
 def append_activity(actor: str, type_: str, text: str, node: str = "", details=None,

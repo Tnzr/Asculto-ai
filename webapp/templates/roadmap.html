@@ -106,7 +106,8 @@
     </form>
     <p id="rm-form-msg" class="hint" role="status"></p>
     {% else %}
-    <p class="hint">Read-only: your account is not a roadmap editor.</p>
+    <p class="hint">Read-only: your account is not a roadmap editor. To allow posting, the operator adds your
+      editor key <code>{{ editor_key }}</code> to <code>ASCULTO_ROADMAP_EDITORS</code>.</p>
     {% endif %}
     <div class="rm-filter">
       <input id="rm-q" placeholder="Filter by text, node, type or actor">

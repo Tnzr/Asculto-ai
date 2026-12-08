@@ -619,6 +619,7 @@ def roadmap_page(request: Request):
     graph = _json_safe(roadmap.build())
     return templates.TemplateResponse(request, "roadmap.html", {
         "graph": graph, "can_edit": roadmap.can_edit(user), "user": user,
+        "editor_key": roadmap.editor_key(user) if user else "",
         "activity_types": roadmap.ACTIVITY_TYPES, "disclaimer": DISCLAIMER,
     })
 
@@ -653,7 +654,7 @@ async def api_roadmap_activity_post(request: Request) -> JSONResponse:
     if user is None:
         raise HTTPException(401, "Sign in required.")
     if not roadmap.can_edit(user):
-        raise HTTPException(403, "Your account is not a roadmap editor (ASCULTO_ROADMAP_EDITOR_IDS).")
+        raise HTTPException(403, "Your account is not a roadmap editor (ASCULTO_ROADMAP_EDITORS).")
     try:
         body = await request.json()
     except ValueError:

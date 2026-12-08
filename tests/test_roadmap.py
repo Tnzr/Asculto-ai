@@ -15,8 +15,8 @@ def client(tmp_path_factory):
     mp.setenv("ASCULTO_DB", str(tmp_path_factory.mktemp("db") / "roadmap.db"))
     with TestClient(main.app) as c:
         _signin(c, EDITOR)
-        uid = accounts.user_for_token(c.cookies.get(accounts.SESSION_COOKIE))["id"]
-        mp.setenv("ASCULTO_ROADMAP_EDITOR_IDS", str(uid))
+        me = accounts.user_for_token(c.cookies.get(accounts.SESSION_COOKIE))
+        mp.setenv("ASCULTO_ROADMAP_EDITORS", roadmap.editor_key(me))
         c.cookies.clear()
         yield c
     mp.undo()
@@ -123,6 +123,13 @@ def test_read_only_db_fails_write_gate(tmp_path, monkeypatch):
         db.chmod(stat.S_IRUSR | stat.S_IWUSR)
 
 
+def test_editor_key_binds_one_account():
+    a = {"id": 7, "email": "e@x.org", "created_at": "2026-12-08T00:00:00+00:00"}
+    reused_id = dict(a, created_at="2026-12-09T00:00:00+00:00")
+    assert roadmap.editor_key(a) != roadmap.editor_key(reused_id)
+    assert roadmap.editor_key(a) != roadmap.editor_key(dict(a, email="f@x.org"))
+
+
 def test_phase_rollup(tmp_path, monkeypatch):
     monkeypatch.setenv("ASCULTO_DB", str(tmp_path / "r.db"))
     path = _write(tmp_path, {"nodes": [
@@ -154,9 +161,7 @@ def test_activity_permissions_and_append_only(client):
     _signin(client, "viewer@example.com")
     assert client.get("/api/roadmap/activity").status_code == 200
     assert client.post("/api/roadmap/activity", json={"type": "note", "text": "hi"}).status_code == 403
-    # an email-lookalike account is not an editor: access is by account id
-    _signin(client, "Editor@Example.com.evil")
-    assert client.post("/api/roadmap/activity", json={"type": "note", "text": "hi"}).status_code == 403
+    assert "editor key" in client.get("/roadmap").text
 
     _signin(client, EDITOR)
     assert "rm-form" in client.get("/roadmap").text
