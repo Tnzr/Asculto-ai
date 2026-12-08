@@ -170,8 +170,9 @@ def _check_heads_loaded() -> Tuple[bool, str]:
 def _check_dataset() -> Tuple[bool, str]:
     from . import inference
 
-    ok = os.path.isfile(os.path.join(inference.config.DATA_DIR, "HS.csv"))
-    return ok, "HS.csv found" if ok else "dataset missing (run ./setup.sh)"
+    missing = [f for f in ("HS.csv", "LS.csv", "Mix.csv")
+               if not os.path.isfile(os.path.join(inference.config.DATA_DIR, f))]
+    return not missing, "HS/LS/Mix metadata found" if not missing else "missing " + ", ".join(missing) + " (run ./setup.sh)"
 
 
 def _check_db() -> Tuple[bool, str]:
