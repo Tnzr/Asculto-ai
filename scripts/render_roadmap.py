@@ -5,6 +5,7 @@
 """
 import os
 import sys
+from datetime import date
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
@@ -22,7 +23,7 @@ def render() -> str:
     roadmap._rollup(nodes)
     for n in nodes:
         n["depends_on"] = [e["source"] for e in edges if e["target"] == n["id"]]
-    phases = sorted([n for n in nodes if n["kind"] == "phase"], key=lambda n: n["start"])
+    phases = sorted([n for n in nodes if n["kind"] == "phase"], key=lambda n: (n["start"] or date.max, n["id"]))
     graph = {"nodes": nodes, "edges": edges, "phase_order": [p["id"] for p in phases]}
     base = raw.get("clickup_base", "")
     out = [
