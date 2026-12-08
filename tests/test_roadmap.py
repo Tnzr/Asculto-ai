@@ -99,6 +99,30 @@ def test_sentinel_findings(tmp_path, monkeypatch):
     assert s["counts"]["critical"] >= 2
 
 
+def test_unavailable_store_reported_not_raised(tmp_path, monkeypatch):
+    blocker = tmp_path / "file"
+    blocker.write_text("x")
+    monkeypatch.setenv("ASCULTO_DB", str(blocker / "sub" / "db.sqlite"))  # parent is a file
+    g = roadmap.build()
+    assert any(f["message"] == "Activity store unavailable." for f in g["sentinel"]["findings"])
+    assert not next(r for r in g["readiness"] if r["id"] == "g-db")["pass"]
+
+
+def test_read_only_db_fails_write_gate(tmp_path, monkeypatch):
+    import os
+    import stat
+    db = tmp_path / "ro.db"
+    monkeypatch.setenv("ASCULTO_DB", str(db))
+    roadmap.list_activity()
+    db.chmod(stat.S_IRUSR)
+    try:
+        if os.access(db, os.W_OK):
+            pytest.skip("running as a user that ignores file permissions")
+        assert roadmap._check_db()[0] is False
+    finally:
+        db.chmod(stat.S_IRUSR | stat.S_IWUSR)
+
+
 def test_phase_rollup(tmp_path, monkeypatch):
     monkeypatch.setenv("ASCULTO_DB", str(tmp_path / "r.db"))
     path = _write(tmp_path, {"nodes": [

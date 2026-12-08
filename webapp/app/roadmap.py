@@ -177,9 +177,10 @@ def _check_dataset() -> Tuple[bool, str]:
 def _check_db() -> Tuple[bool, str]:
     try:
         with _conn() as con:
-            con.execute("SELECT 1")
+            con.execute("BEGIN IMMEDIATE")  # takes the write lock; fails on read-only storage
+            con.rollback()
         return True, "SQLite store writable"
-    except sqlite3.Error as e:
+    except (sqlite3.Error, OSError) as e:
         return False, f"database error: {e.__class__.__name__}"
 
 
@@ -321,7 +322,7 @@ def sentinel(graph: Dict, today: Optional[date] = None) -> Dict:
     try:
         with _conn() as con:
             con.execute("SELECT 1 FROM activity_events LIMIT 1")
-    except sqlite3.Error:
+    except (sqlite3.Error, OSError):
         add("critical", "", "Activity store unavailable.", "Check ASCULTO_DB path and permissions.")
 
     order = {"critical": 0, "warning": 1, "info": 2}
