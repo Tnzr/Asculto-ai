@@ -178,7 +178,8 @@ def _check_dataset() -> Tuple[bool, str]:
 def _check_db() -> Tuple[bool, str]:
     try:
         with _conn() as con:
-            con.execute("BEGIN IMMEDIATE")  # takes the write lock; fails on read-only storage
+            # Real write probe, rolled back: BEGIN alone succeeds on read-only files.
+            con.execute("INSERT INTO activity_events (ts, type, actor, text) VALUES ('', 'probe', '', '')")
             con.rollback()
         return True, "SQLite store writable"
     except (sqlite3.Error, OSError) as e:
