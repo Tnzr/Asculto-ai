@@ -96,6 +96,9 @@ def validate(raw: Dict) -> Tuple[List[Dict], List[Dict], List[Dict], List[str]]:
                 problems.append(f"node {nid}: evidence needs a label in {EVIDENCE_LABELS} and text")
         node["evidence"] = ev
         win = node.get("window") or {}
+        if not isinstance(win, dict):
+            problems.append(f"node {nid}: window must be a mapping with start/end")
+            win = {}
         node["start"] = _parse_date(win.get("start"))
         node["end"] = _parse_date(win.get("end"))
         seen.add(nid)

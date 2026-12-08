@@ -55,6 +55,7 @@ def test_validation_reports_malformed_entries(tmp_path):
             {"id": "a", "kind": "phase", "title": "A"},
             {"id": "a", "kind": "phase", "title": "dup"},
             {"id": "b", "kind": "nonsense", "title": "B"},
+            {"id": "w", "kind": "phase", "title": "W", "window": "2027"},
             {"id": "c", "kind": "workstream", "title": "C", "scaffold_pct": 140, "parent": "zz",
              "evidence": [{"label": "Guess", "text": "x"}]},
         ],
@@ -64,9 +65,9 @@ def test_validation_reports_malformed_entries(tmp_path):
     nodes, edges, _, problems = roadmap.validate(roadmap.load(path))
     text = "\n".join(problems)
     for needle in ("duplicate id", "unknown kind", "scaffold_pct", "unknown parent", "evidence needs", "unknown node",
-                   "unknown type"):
+                   "unknown type", "window must be"):
         assert needle in text
-    assert [n["id"] for n in nodes] == ["a", "c"] and edges == []
+    assert [n["id"] for n in nodes] == ["a", "w", "c"] and edges == []
 
 
 def test_cycle_detected(tmp_path):
