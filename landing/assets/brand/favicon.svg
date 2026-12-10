@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 2.5 75 75" role="img" aria-labelledby="title">
+  <title id="title">Asculto favicon</title>
+  <rect x="6" y="2.5" width="75" height="75" rx="14" fill="#0F1720"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 12h-4c-3 0-5 2-5 5v8a15 15 0 0 0 30 0v-8c0-3-2-5-5-5h-4 M28 40v11a17 17 0 0 0 17 17h12" stroke="#E8EEF5" stroke-width="6.5"/>
+    <circle cx="57" cy="51" r="17" stroke="#E8EEF5" stroke-width="6.5"/>
+    <path d="M47 54h3l3-9 4 11 4-7 3 5h3" stroke="#4CC2C4" stroke-width="3.3"/>
+  </g>
+</svg>
