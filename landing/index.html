@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F1720">
+  <meta name="author" content="Bryan Garcia Rodriguez, Pioneer Innovations Collective">
+  <title>Asculto | AI Stethoscope Research Benchmark</title>
+  <meta name="description" content="Asculto is a research prototype for heart and lung sound AI. Explore the HLS-CMDS benchmark, web app, and listening game. Not a medical device.">
+  <meta property="og:title" content="Asculto | AI Stethoscope Research Benchmark">
+  <meta property="og:description" content="Reproducible auscultation ML benchmark, explainable audio analysis web app, and educational listening game. Research prototype, not a medical device.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="disclaimer-bar" role="note">
+    <div class="container disclaimer-inner">
+      <span class="disclaimer-pill">Research Prototype</span>
+      <span>Trained on the HLS-CMDS clinical manikin dataset. Not a medical device and not a diagnosis.</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" aria-label="Asculto home">
+        <img src="assets/brand/wordmark-on-dark.svg" alt="Asculto" height="32">
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#benchmark">Benchmark</a>
+        <a href="#listen">Audio Samples</a>
+        <a href="#showcase">Web App</a>
+        <a href="#audience">Collaborators</a>
+        <a class="btn btn-sm btn-primary" href="#contact">Request Access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Part of Medi-AI Connect · Pioneer Innovations Collective</div>
+          <h1>Listen closer. Train faster. Catch what matters.</h1>
+          <p class="lead">
+            Asculto turns digital stethoscope audio into reproducible AI benchmarks, explainable spectrogram reports, and hands-on listening drills. Research prototype trained on a manikin dataset. Not a medical device and not a diagnosis.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Request Research Access</a>
+            <a class="btn btn-ghost" href="#benchmark">Explore the Benchmark</a>
+            <a class="btn btn-link" href="https://github.com/Tnzr/Asculto-ai" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+          </div>
+          <div class="hero-meta">
+            <span>Open-source benchmark</span>
+            <span>CC BY 4.0 HLS-CMDS dataset</span>
+            <span>Mobile-ready 2 MB int8 tier</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-frame">
+            <div class="visual-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="visual-title">Asculto · Synchronized Inference Timeline</span>
+            </div>
+            <img src="assets/screenshots/timeline_source.png" alt="Asculto synchronized spectrogram and probability timeline output" loading="eager">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section" aria-label="Verified benchmark metrics">
+      <div class="container stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">535</div>
+          <div class="stat-label">HLS-CMDS digital-stethoscope recordings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">0.934</div>
+          <div class="stat-label">3-class routing balanced accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">0.977</div>
+          <div class="stat-label">6-class lung typing balanced accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">2 MB</div>
+          <div class="stat-label">int8 lightweight Transformer (0.34 GFLOPs)</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pillars" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Three Connected Components</div>
+          <h2>From open benchmark to interactive audio analysis</h2>
+          <p>Every model tier is evaluated under leakage-safe 5-fold grouped cross-validation before powering the web app and listening drills.</p>
+        </div>
+        <div class="cards-3">
+          <article class="card">
+            <span class="card-tag">Benchmark</span>
+            <h3>Reproducible ML Benchmark</h3>
+            <p>Five-fold cross-validation across routing, heart, and lung tasks across four model tiers. Auditable adopt/skip gates keep every comparison transparent.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Web App</span>
+            <h3>Inference-as-a-Service Web App</h3>
+            <p>Upload audio and review a synchronized spectrogram, probability timeline, and quantified audio report. Built for research demos and pilot workflows.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Training</span>
+            <h3>Educational Listening Game</h3>
+            <p>Practice with ground-truth drills and a sound matrix across heart and lung classes. Build recognition skills while seeing model confidence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmark" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">HLS-CMDS 5-Fold CV Results</div>
+          <h2>Verified balanced accuracy across all five tasks</h2>
+          <p>Classical MFCC baselines currently lead under the strict adopt gate, while the 2 MB int8 Transformer is the strongest deep tier for mobile deployment.</p>
+        </div>
+        <div class="benchmark-layout">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Scheme</th>
+                  <th>Best Bal. Acc.</th>
+                  <th>Transformer Tier</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sound routing (heart, lung, mixed)</td>
+                  <td>3-class</td>
+                  <td class="num highlight">0.934</td>
+                  <td class="num">0.860</td>
+                </tr>
+                <tr>
+                  <td>Heart normal vs. abnormal</td>
+                  <td>Binary</td>
+                  <td class="num highlight">0.909</td>
+                  <td class="num">0.465</td>
+                </tr>
+                <tr>
+                  <td>Lung normal vs. abnormal</td>
+                  <td>Binary</td>
+                  <td class="num highlight">0.969</td>
+                  <td class="num">0.858</td>
+                </tr>
+                <tr>
+                  <td>Heart sound typing</td>
+                  <td>10-class</td>
+                  <td class="num highlight">0.845</td>
+                  <td class="num">0.773</td>
+                </tr>
+                <tr>
+                  <td>Lung sound typing</td>
+                  <td>6-class</td>
+                  <td class="num highlight">0.977</td>
+                  <td class="num">0.828</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="chart-card">
+            <img src="assets/screenshots/benchmark.png" alt="Asculto benchmark summary chart across model stages" class="zoomable" loading="lazy">
+            <figcaption>Stage 1 classical vs. CNN, temporal, and Transformer tiers on HLS-CMDS (click to enlarge).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="listen" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Interactive Audio Samples</div>
+          <h2>Hear the HLS-CMDS training clips directly</h2>
+          <p>Filtered to 22.05 kHz for crisp browser playback. Source: HLS-CMDS (Torabi, Shirani &amp; Reilly, IEEE Data Descriptions 2025, CC BY 4.0).</p>
+        </div>
+        <div class="audio-grid">
+          <div class="audio-card">
+            <div class="audio-top">
+              <span class="audio-badge">Heart</span>
+              <h3>Normal Heart Sound</h3>
+            </div>
+            <p>Regular S1/S2 lub-dub rhythm used as the cardiac baseline class.</p>
+            <audio controls preload="none" src="assets/audio/heart_normal_filtered.wav"></audio>
+          </div>
+          <div class="audio-card">
+            <div class="audio-top">
+              <span class="audio-badge audio-badge-warn">Heart · Abnormal</span>
+              <h3>Atrial Fibrillation</h3>
+            </div>
+            <p>Irregularly irregular cardiac cadence from the 10-class heart typing set.</p>
+            <audio controls preload="none" src="assets/audio/heart_abnormal_filtered.wav"></audio>
+          </div>
+          <div class="audio-card">
+            <div class="audio-top">
+              <span class="audio-badge">Lung</span>
+              <h3>Normal Lung Sound</h3>
+            </div>
+            <p>Clear vesicular breath cycle used as the respiratory baseline class.</p>
+            <audio controls preload="none" src="assets/audio/lung_normal_filtered.wav"></audio>
+          </div>
+          <div class="audio-card">
+            <div class="audio-top">
+              <span class="audio-badge audio-badge-warn">Lung · Abnormal</span>
+              <h3>Lung Wheeze</h3>
+            </div>
+            <p>Continuous high-pitched adventitious sound from the 6-class lung set.</p>
+            <audio controls preload="none" src="assets/audio/lung_wheeze_filtered.wav"></audio>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Web App Walkthrough</div>
+          <h2>Inspect every second of a recording</h2>
+          <p>Click any screen to view full size. The web app pairs upload analysis, synchronized timelines, and interactive listening drills.</p>
+        </div>
+        <div class="showcase-grid">
+          <figure class="shot-card">
+            <img src="assets/screenshots/01_landing.png" alt="Asculto upload and analyze web interface" class="zoomable" loading="lazy">
+            <figcaption>
+              <strong>Upload &amp; Analyze</strong>
+              <span>Upload digital stethoscope audio and start a transparent research analysis run.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="assets/screenshots/timeline_source.png" alt="Asculto synchronized spectrogram and probability timeline" class="zoomable" loading="lazy">
+            <figcaption>
+              <strong>Synchronized Report</strong>
+              <span>Review spectrogram detail, probability timeline, and quantified audio findings on one time axis.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="assets/screenshots/06_game.png" alt="Asculto educational listening game interface" class="zoomable" loading="lazy">
+            <figcaption>
+              <strong>Listening Game</strong>
+              <span>Train recognition with ground-truth drills and a structured heart and lung sound matrix.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="audience" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Who Uses Asculto</div>
+          <h2>Built for researchers, educators, and impact partners</h2>
+        </div>
+        <div class="cards-3">
+          <article class="card">
+            <h3>Clinical &amp; Academic Researchers</h3>
+            <p>Use a transparent benchmark and web app to test heart and lung sound AI workflows with reproducible splits and fold disagreement metrics.</p>
+          </article>
+          <article class="card">
+            <h3>Medical Educators &amp; Students</h3>
+            <p>Teach auscultation listening skills with ground-truth drills, a sound matrix, and visible model confidence across cardiac and respiratory cycles.</p>
+          </article>
+          <article class="card">
+            <h3>Grant &amp; NGO Partners</h3>
+            <p>Support reproducible research infrastructure for low-cost cardiac and respiratory audio analysis studies built for low-bandwidth settings.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <div class="eyebrow">Research Collaboration</div>
+          <h2>Bring Asculto into your research or classroom</h2>
+          <p>Share your interest and we will follow up with benchmark details, hosted pilot access, or educational collaboration options.</p>
+          <ul class="contact-points">
+            <li>Direct routing to Bryan Garcia Rodriguez and the Pioneer Innovations team</li>
+            <li>Hosted demo access, API collaboration, or custom dataset evaluation</li>
+            <li>Open-source repository available immediately on GitHub</li>
+          </ul>
+          <p class="privacy-note">
+            We use your details only to respond to this research inquiry. Asculto is a research prototype trained on a manikin dataset and is not a medical device or diagnosis.
+          </p>
+        </div>
+
+        <form id="lead-form" class="lead-card" data-project="asculto" data-venture-name="Asculto" novalidate>
+          <div class="field">
+            <label for="lead-name">Full name *</label>
+            <input id="lead-name" name="name" type="text" autocomplete="name" required maxlength="200" placeholder="Dr. Elena Alvarez">
+          </div>
+          <div class="field">
+            <label for="lead-email">Work or academic email *</label>
+            <input id="lead-email" name="email" type="email" autocomplete="email" required maxlength="320" placeholder="elena@university.edu">
+          </div>
+          <div class="field">
+            <label for="lead-org">Organization or institution</label>
+            <input id="lead-org" name="organization" type="text" autocomplete="organization" maxlength="200" placeholder="University, clinic, NGO, or lab">
+          </div>
+          <div class="field">
+            <label for="lead-interest">How can we collaborate? *</label>
+            <select id="lead-interest" name="interest" required>
+              <option value="Clinical & Academic Researchers">Clinical &amp; Academic Researchers</option>
+              <option value="Medical Educators & Students">Medical Educators &amp; Students</option>
+              <option value="Grant & NGO Partners">Grant &amp; NGO Partners</option>
+              <option value="API / Pilot Collaborators">API / Pilot Collaborators</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lead-message">Project or use case *</label>
+            <textarea id="lead-message" name="message" rows="4" required maxlength="5000" placeholder="Tell us about your research goal, classroom setup, or pilot timeline."></textarea>
+          </div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="lead-website">Website</label>
+            <input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="lead-submit">Request Access</button>
+          <div id="lead-status" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/brand/wordmark-on-dark.svg" alt="Asculto" height="26">
+        <p>Listen closer. Train faster. Catch what matters. Research prototype, not a medical device.</p>
+        <p class="footer-sub">Part of Medi-AI Connect · Pioneer Innovations Collective · Authored by Bryan Garcia Rodriguez.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://pioneerinnovations.org" target="_blank" rel="noopener noreferrer">Pioneer Innovations</a>
+        <a href="https://github.com/Tnzr/Asculto-ai" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="https://doi.org/10.1109/IEEEDATA.2025.3566012" target="_blank" rel="noopener noreferrer">HLS-CMDS Dataset (CC BY 4.0)</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog" aria-label="Enlarged screenshot">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close image">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script src="lead-form.js" defer></script>
+</body>
+</html>
