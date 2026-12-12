@@ -82,6 +82,8 @@ def run_evolution(cfg: Config, milestones: List[int], sample_id: str | None, out
     if not splits or not splits_match(manifest, splits):
         splits = make_splits(manifest, n_folds=cfg.n_folds, seed=cfg.seed, out_dir=out_dir, split_dir=split_dir)
     sp = splits[cfg.fold]
+    if sample_id is not None and sample_id not in sp.test:
+        raise ValueError(f"sample {sample_id} is not in the test set of fold {cfg.fold}; pick a test clip")
     names = class_names(cfg.task, cfg.class_scheme)
 
     def ds(ids, aug):
